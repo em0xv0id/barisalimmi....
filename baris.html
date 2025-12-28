@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emoc'la Barışır Mısın?</title>
+  <style>
+    body {
+      margin: 0;
+      background: #ffe6f0;
+      font-family: "Segoe UI", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      overflow: hidden;
+    }
+    h1 {
+      font-size: 2em;
+      color: #d6336c;
+      margin-bottom: 30px;
+    }
+    .buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    button {
+      font-size: 1.2em;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    #yesBtn {
+      background: #4CAF50;
+      color: white;
+      z-index: 2;
+    }
+    #noBtn {
+      background: #f44336;
+      color: white;
+      z-index: 1;
+    }
+    .heart {
+      position: absolute;
+      color: red;
+      font-size: 24px;
+      animation: fly 1s ease-out forwards;
+      pointer-events: none;
+    }
+    @keyframes fly {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-150px) scale(2); }
+    }
+    /* Mobil uyum */
+    @media (max-width: 600px) {
+      .buttons { flex-direction: column; }
+      button { width: 80%; }
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <h1>Emoc'la barışır mısın?</h1>
+    <div class="buttons">
+      <button id="yesBtn">Evet</button>
+      <button id="noBtn">Hayır</button>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    let clicks = 0;
+
+    noBtn.onclick = () => {
+      clicks++;
+
+      // Evet büyüsün
+      let scale = 1 + clicks * 0.3;
+      yesBtn.style.transform = `scale(${scale})`;
+
+      // Hayır küçülsün ve kaybolsun
+      noBtn.style.transform = `scale(${1 - clicks * 0.1})`;
+      if (clicks >= 5) {
+        noBtn.style.display = 'none';
+      }
+
+      // Kalp animasyonu
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = '❤️';
+      heart.style.left = `${Math.random() * window.innerWidth}px`;
+      heart.style.top = `${Math.random() * window.innerHeight}px`;
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 1000);
+
+      // Evet ekranı kaplasın
+      if (clicks >= 7) {
+        yesBtn.style.position = 'fixed';
+        yesBtn.style.top = '50%';
+        yesBtn.style.left = '50%';
+        yesBtn.style.transform = 'translate(-50%, -50%) scale(10)';
+        yesBtn.style.width = '100vw';
+        yesBtn.style.height = '100vh';
+        yesBtn.style.fontSize = '5em';
+      }
+    };
+
+    yesBtn.onclick = () => {
+      alert("Yaa çok sevindim! ❤️");
+    };
+  </script>
+</body>
+</html>
